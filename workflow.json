@@ -1,0 +1,72 @@
+{
+  "workflow_name": "CompetitorPulse Competitive Intelligence System",
+  "description": "Multi-agent competitive intelligence system that coordinates feature/pricing research, customer sentiment analysis, and market context research to produce comprehensive competitive scorecards and on-demand insights.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Query / Generate Report",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Competitive Intelligence Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "699958857929f75fa2684e4f"
+    },
+    {
+      "id": "feature_agent",
+      "type": "Agent",
+      "label": "Feature & Pricing Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999586b7929f75fa2684e46"
+    },
+    {
+      "id": "sentiment_agent",
+      "type": "Agent",
+      "label": "Customer Sentiment Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999586bdb37e68c87a52d30"
+    },
+    {
+      "id": "market_agent",
+      "type": "Agent",
+      "label": "Market Context Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999586b711ecaca449d061c"
+    },
+    {
+      "id": "ondemand_agent",
+      "type": "Agent",
+      "label": "On-Demand Competitor Analyst",
+      "nodeCategory": "agent",
+      "agent_id": "69995899cfb4f05aa49ea8bc"
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Agent",
+      "label": "Scheduled: Weekly Monday 8:00 AM ET",
+      "nodeCategory": "agent",
+      "schedule_id": "69995899399dfadeac37e1c7"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Report / Insight Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "feature_agent" },
+    { "source": "manager_agent", "target": "sentiment_agent" },
+    { "source": "manager_agent", "target": "market_agent" },
+    { "source": "feature_agent", "target": "output_node" },
+    { "source": "sentiment_agent", "target": "output_node" },
+    { "source": "market_agent", "target": "output_node" },
+    { "source": "input_node", "target": "ondemand_agent" },
+    { "source": "ondemand_agent", "target": "output_node" },
+    { "source": "scheduler_node", "target": "manager_agent" }
+  ]
+}

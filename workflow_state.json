@@ -1,0 +1,99 @@
+{
+  "workflow_name": "CompetitorPulse Competitive Intelligence System",
+  "created_at": "2026-02-21",
+  "agents": {
+    "feature_pricing_research_agent": {
+      "agent_id": "6999586b7929f75fa2684e46",
+      "name": "Feature & Pricing Research Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "managed_by": "699958857929f75fa2684e4f"
+    },
+    "customer_sentiment_agent": {
+      "agent_id": "6999586bdb37e68c87a52d30",
+      "name": "Customer Sentiment Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "managed_by": "699958857929f75fa2684e4f"
+    },
+    "market_context_agent": {
+      "agent_id": "6999586b711ecaca449d061c",
+      "name": "Market Context Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "managed_by": "699958857929f75fa2684e4f"
+    },
+    "competitive_intelligence_coordinator": {
+      "agent_id": "699958857929f75fa2684e4f",
+      "name": "Competitive Intelligence Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": true,
+      "image_output": false,
+      "voice": false,
+      "managed_agents": [
+        "6999586b7929f75fa2684e46",
+        "6999586bdb37e68c87a52d30",
+        "6999586b711ecaca449d061c"
+      ]
+    },
+    "on_demand_competitor_analyst": {
+      "agent_id": "69995899cfb4f05aa49ea8bc",
+      "name": "On-Demand Competitor Analyst",
+      "type": "independent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 0.95,
+      "file_output": false,
+      "image_output": false,
+      "voice": false
+    }
+  },
+  "schedules": {
+    "weekly_report_schedule": {
+      "schedule_id": "69995899399dfadeac37e1c7",
+      "agent_id": "699958857929f75fa2684e4f",
+      "agent_name": "Competitive Intelligence Coordinator",
+      "cron_expression": "0 8 * * 1",
+      "timezone": "America/New_York",
+      "description": "Weekly competitive intelligence report every Monday at 8:00 AM ET",
+      "message": "Generate the weekly competitive intelligence report for all tracked competitors. Analyze feature releases, pricing changes, customer sentiment, and market trends. Produce a comprehensive comparative scorecard with gap analysis and strategic recommendations.",
+      "is_active": true,
+      "next_run_time": "2026-02-23T08:00:00-05:00",
+      "max_retries": 3,
+      "retry_delay": 300
+    }
+  },
+  "agent_ids": [
+    "6999586b7929f75fa2684e46",
+    "6999586bdb37e68c87a52d30",
+    "6999586b711ecaca449d061c",
+    "699958857929f75fa2684e4f",
+    "69995899cfb4f05aa49ea8bc"
+  ],
+  "schedule_ids": [
+    "69995899399dfadeac37e1c7"
+  ]
+}

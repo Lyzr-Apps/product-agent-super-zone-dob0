@@ -1,0 +1,138 @@
+{
+  "agent_name": "Competitive Intelligence Coordinator",
+  "agent_id": "699958857929f75fa2684e4f",
+  "description": "Coordinates sub-agents to collect competitor data from multiple public sources, aggregates results into a unified comparative scorecard with feature gaps, positioning analysis, and strategic recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "report_date": "string",
+    "executive_summary": "string",
+    "competitors_analyzed": [
+      "string"
+    ],
+    "feature_comparison": [
+      {
+        "feature_name": "string",
+        "category": "string",
+        "our_status": "string",
+        "competitor_statuses": [
+          {
+            "competitor": "string",
+            "status": "string",
+            "notes": "string"
+          }
+        ],
+        "gap_severity": "string"
+      }
+    ],
+    "pricing_analysis": [
+      {
+        "competitor": "string",
+        "pricing_model": "string",
+        "price_range": "string",
+        "recent_changes": "string",
+        "positioning": "string"
+      }
+    ],
+    "sentiment_overview": [
+      {
+        "competitor": "string",
+        "sentiment_score": "string",
+        "trend": "string",
+        "key_strengths": [
+          "string"
+        ],
+        "key_weaknesses": [
+          "string"
+        ]
+      }
+    ],
+    "strategic_opportunities": [
+      {
+        "opportunity": "string",
+        "description": "string",
+        "impact": "string",
+        "effort": "string",
+        "priority_rank": "string",
+        "related_competitors": [
+          "string"
+        ]
+      }
+    ],
+    "market_context_summary": "string",
+    "key_takeaways": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "report_title": "sample string",
+    "report_date": "sample string",
+    "executive_summary": "sample string",
+    "competitors_analyzed": [
+      "sample string"
+    ],
+    "feature_comparison": [
+      {
+        "feature_name": "sample string",
+        "category": "sample string",
+        "our_status": "sample string",
+        "competitor_statuses": [
+          {
+            "competitor": "sample string",
+            "status": "sample string",
+            "notes": "sample string"
+          }
+        ],
+        "gap_severity": "sample string"
+      }
+    ],
+    "pricing_analysis": [
+      {
+        "competitor": "sample string",
+        "pricing_model": "sample string",
+        "price_range": "sample string",
+        "recent_changes": "sample string",
+        "positioning": "sample string"
+      }
+    ],
+    "sentiment_overview": [
+      {
+        "competitor": "sample string",
+        "sentiment_score": "sample string",
+        "trend": "sample string",
+        "key_strengths": [
+          "sample string"
+        ],
+        "key_weaknesses": [
+          "sample string"
+        ]
+      }
+    ],
+    "strategic_opportunities": [
+      {
+        "opportunity": "sample string",
+        "description": "sample string",
+        "impact": "sample string",
+        "effort": "sample string",
+        "priority_rank": "sample string",
+        "related_competitors": [
+          "sample string"
+        ]
+      }
+    ],
+    "market_context_summary": "sample string",
+    "key_takeaways": [
+      "sample string"
+    ]
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

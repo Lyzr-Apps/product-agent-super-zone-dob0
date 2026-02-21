@@ -1,0 +1,44 @@
+{
+  "agent_id": "69995899cfb4f05aa49ea8bc",
+  "agent_name": "On-Demand Competitor Analyst",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "provider": "perplexity",
+  "model": "sonar-pro",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "OnDemandInsightResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "question_received": { "type": "string" },
+          "answer": { "type": "string" },
+          "key_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "finding": { "type": "string" },
+                "source": { "type": "string" },
+                "relevance": { "type": "string" }
+              },
+              "required": ["finding", "source", "relevance"],
+              "additionalProperties": false
+            }
+          },
+          "strategic_implications": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "confidence_level": { "type": "string" },
+          "data_freshness": { "type": "string" }
+        },
+        "required": ["question_received", "answer", "key_findings", "strategic_implications", "confidence_level", "data_freshness"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

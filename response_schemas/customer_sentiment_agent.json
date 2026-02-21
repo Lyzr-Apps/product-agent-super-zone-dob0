@@ -1,0 +1,64 @@
+{
+  "agent_id": "6999586bdb37e68c87a52d30",
+  "agent_name": "Customer Sentiment Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "provider": "perplexity",
+  "model": "sonar-pro",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "CustomerSentimentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "competitors_sentiment": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "competitor_name": { "type": "string" },
+                "overall_sentiment_score": { "type": "string" },
+                "sentiment_trend": { "type": "string" },
+                "review_platforms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "platform": { "type": "string" },
+                      "rating": { "type": "string" },
+                      "review_count": { "type": "string" },
+                      "trend": { "type": "string" }
+                    },
+                    "required": ["platform", "rating", "review_count", "trend"],
+                    "additionalProperties": false
+                  }
+                },
+                "positive_themes": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "negative_themes": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "notable_quotes": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["competitor_name", "overall_sentiment_score", "sentiment_trend", "review_platforms", "positive_themes", "negative_themes", "notable_quotes"],
+              "additionalProperties": false
+            }
+          },
+          "summary": { "type": "string" },
+          "analysis_date": { "type": "string" }
+        },
+        "required": ["competitors_sentiment", "summary", "analysis_date"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "agent_id": "6999586b7929f75fa2684e46",
+  "agent_name": "Feature & Pricing Research Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "provider": "perplexity",
+  "model": "sonar-pro",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "FeaturePricingResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "competitors_analyzed": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "competitor_name": { "type": "string" },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": { "type": "string" },
+                      "description": { "type": "string" },
+                      "category": { "type": "string" },
+                      "date_found": { "type": "string" },
+                      "source_url": { "type": "string" },
+                      "impact_level": { "type": "string" }
+                    },
+                    "required": ["name", "description", "category", "date_found", "source_url", "impact_level"],
+                    "additionalProperties": false
+                  }
+                },
+                "pricing_changes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "change_type": { "type": "string" },
+                      "description": { "type": "string" },
+                      "old_value": { "type": "string" },
+                      "new_value": { "type": "string" },
+                      "date_found": { "type": "string" },
+                      "source_url": { "type": "string" }
+                    },
+                    "required": ["change_type", "description", "old_value", "new_value", "date_found", "source_url"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["competitor_name", "features", "pricing_changes"],
+              "additionalProperties": false
+            }
+          },
+          "summary": { "type": "string" },
+          "analysis_date": { "type": "string" }
+        },
+        "required": ["competitors_analyzed", "summary", "analysis_date"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

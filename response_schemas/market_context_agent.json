@@ -1,0 +1,72 @@
+{
+  "agent_id": "6999586b711ecaca449d061c",
+  "agent_name": "Market Context Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "provider": "perplexity",
+  "model": "sonar-pro",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "MarketContextResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "market_trends": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trend_name": { "type": "string" },
+                "description": { "type": "string" },
+                "relevance": { "type": "string" },
+                "affected_competitors": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "strategic_implication": { "type": "string" },
+                "source": { "type": "string" }
+              },
+              "required": ["trend_name", "description", "relevance", "affected_competitors", "strategic_implication", "source"],
+              "additionalProperties": false
+            }
+          },
+          "funding_and_ma": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": { "type": "string" },
+                "event_type": { "type": "string" },
+                "details": { "type": "string" },
+                "date": { "type": "string" },
+                "source": { "type": "string" }
+              },
+              "required": ["company", "event_type", "details", "date", "source"],
+              "additionalProperties": false
+            }
+          },
+          "emerging_players": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": { "type": "string" },
+                "description": { "type": "string" },
+                "threat_level": { "type": "string" }
+              },
+              "required": ["company", "description", "threat_level"],
+              "additionalProperties": false
+            }
+          },
+          "summary": { "type": "string" },
+          "analysis_date": { "type": "string" }
+        },
+        "required": ["market_trends", "funding_and_ma", "emerging_players", "summary", "analysis_date"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

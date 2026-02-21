@@ -1,0 +1,40 @@
+{
+  "agent_name": "On-Demand Competitor Analyst",
+  "agent_id": "69995899cfb4f05aa49ea8bc",
+  "description": "Answers ad-hoc questions about specific competitors, features, or market dynamics using real-time web search",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "question_received": "string",
+    "answer": "string",
+    "key_findings": [
+      {
+        "finding": "string",
+        "source": "string",
+        "relevance": "string"
+      }
+    ],
+    "strategic_implications": [
+      "string"
+    ],
+    "confidence_level": "string",
+    "data_freshness": "string"
+  },
+  "example_response": {
+    "question_received": "sample string",
+    "answer": "sample string",
+    "key_findings": [
+      {
+        "finding": "sample string",
+        "source": "sample string",
+        "relevance": "sample string"
+      }
+    ],
+    "strategic_implications": [
+      "sample string"
+    ],
+    "confidence_level": "sample string",
+    "data_freshness": "sample string"
+  }
+}

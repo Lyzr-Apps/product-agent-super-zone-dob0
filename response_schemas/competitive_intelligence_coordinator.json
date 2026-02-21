@@ -1,0 +1,117 @@
+{
+  "agent_id": "699958857929f75fa2684e4f",
+  "agent_name": "Competitive Intelligence Coordinator",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": true,
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "CompetitiveIntelligenceReport",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "report_title": { "type": "string" },
+          "report_date": { "type": "string" },
+          "executive_summary": { "type": "string" },
+          "competitors_analyzed": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "feature_comparison": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_name": { "type": "string" },
+                "category": { "type": "string" },
+                "our_status": { "type": "string" },
+                "competitor_statuses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "competitor": { "type": "string" },
+                      "status": { "type": "string" },
+                      "notes": { "type": "string" }
+                    },
+                    "required": ["competitor", "status", "notes"],
+                    "additionalProperties": false
+                  }
+                },
+                "gap_severity": { "type": "string" }
+              },
+              "required": ["feature_name", "category", "our_status", "competitor_statuses", "gap_severity"],
+              "additionalProperties": false
+            }
+          },
+          "pricing_analysis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "competitor": { "type": "string" },
+                "pricing_model": { "type": "string" },
+                "price_range": { "type": "string" },
+                "recent_changes": { "type": "string" },
+                "positioning": { "type": "string" }
+              },
+              "required": ["competitor", "pricing_model", "price_range", "recent_changes", "positioning"],
+              "additionalProperties": false
+            }
+          },
+          "sentiment_overview": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "competitor": { "type": "string" },
+                "sentiment_score": { "type": "string" },
+                "trend": { "type": "string" },
+                "key_strengths": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "key_weaknesses": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["competitor", "sentiment_score", "trend", "key_strengths", "key_weaknesses"],
+              "additionalProperties": false
+            }
+          },
+          "strategic_opportunities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "opportunity": { "type": "string" },
+                "description": { "type": "string" },
+                "impact": { "type": "string" },
+                "effort": { "type": "string" },
+                "priority_rank": { "type": "string" },
+                "related_competitors": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["opportunity", "description", "impact", "effort", "priority_rank", "related_competitors"],
+              "additionalProperties": false
+            }
+          },
+          "market_context_summary": { "type": "string" },
+          "key_takeaways": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["report_title", "report_date", "executive_summary", "competitors_analyzed", "feature_comparison", "pricing_analysis", "sentiment_overview", "strategic_opportunities", "market_context_summary", "key_takeaways"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
